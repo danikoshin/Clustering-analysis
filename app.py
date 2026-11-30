@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
-import seaborn as sns
 import matplotlib.pyplot as plt
+import seaborn as sns
 import pandas as pd
 import streamlit as st
 from plots import vis_map, vis_3d, ari_heatmap, vis_boxplots, vis_metrics
