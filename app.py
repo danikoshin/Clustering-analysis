@@ -60,7 +60,7 @@ with tab2:
 
 with tab3:
     st.pyplot(vis_boxplots(df, 'Active_cluster'))
-    st.dataframe(df[['City', 'country', 'subregion', 'Work', 'Price', 'Salary', Active_cluster]].sort_values(Active_cluster), use_container_width=True)
+    st.dataframe(df[['City', 'country', 'subregion', 'Work', 'Price', 'Salary', 'Active_cluster']].sort_values('Active_cluster'), use_container_width=True)
 
 with tab4:
     st.subheader('Итоговые выводы по сравнению алгоритмов')
