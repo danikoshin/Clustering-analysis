@@ -1,0 +1,47 @@
+,City,Work,Price,Salary,country,region,subregion,lat,lng,population,Cluster_hierarchical,Cluster_kmeans,Cluster_dbscan
+0,Amsterdam,1714,65.6,49.0,Netherlands,Europe,Europe,52.3667,4.8833,1477213.0,3,2,0
+1,Athens,1792,53.8,30.4,Greece,Europe,Europe,37.9842,23.7281,3059764.0,5,5,1
+2,Bogota,2152,37.9,11.5,Colombia,Americas,South & Central America,4.6097,-74.0817,7968095.0,1,7,1
+3,Mumbai,2052,30.3,5.3,India,Asia,Asia,19.0758,72.8775,24973000.0,1,6,1
+4,Brussels,1708,73.8,50.5,Belgium,Europe,Europe,50.8333,4.3333,1249597.0,3,2,0
+5,Buenos Aires,1971,56.1,12.5,Argentina,Americas,South & Central America,-34.5997,-58.3819,13971006.0,1,6,1
+6,Caracas,2041,61.0,10.9,Venezuela,Americas,South & Central America,10.5061,-66.9144,2245744.0,1,6,1
+7,Chicago,1924,73.9,61.9,United States,Americas,North America,41.8375,-87.6866,8609571.0,4,1,0
+8,Copenhagen,1717,91.3,62.9,Denmark,Europe,Europe,55.6761,12.5689,1396508.0,3,2,0
+9,Dublin,1759,76.0,41.4,Ireland,Europe,Europe,53.3497,-6.2603,1534900.0,3,2,0
+10,Dusseldorf,1693,78.5,60.2,Germany,Europe,Europe,51.2256,6.7767,1500000.0,3,2,0
+11,Frankfurt,1650,74.5,60.4,Germany,Europe,Europe,50.1106,8.6822,2319029.0,3,2,0
+12,Geneva,1880,95.9,90.3,Switzerland,Europe,Europe,46.2,6.15,209061.0,0,3,-1
+13,Helsinki,1667,113.6,66.6,Finland,Europe,Europe,60.1708,24.9375,1360075.0,0,4,-1
+14,Hong Kong,2375,63.8,27.8,Hong Kong,Asia,Asia,22.2783,114.1586,7450000.0,2,7,-1
+15,Houston,1978,71.9,46.3,United States,Americas,North America,29.786,-95.3885,6227666.0,4,1,0
+16,Johannesburg,1945,51.1,24.0,South Africa,Africa,Africa,-26.2044,28.0416,4803262.0,1,6,1
+17,Kuala Lumpur,2167,43.5,9.9,Malaysia,Asia,Asia,3.1478,101.6953,8430775.0,1,7,1
+18,Lagos,1786,45.2,2.7,Nigeria,Africa,Africa,6.4561,3.3936,16637000.0,5,5,1
+19,Lisbon,1742,56.2,18.8,Portugal,Europe,Europe,38.7122,-9.134,548703.0,5,5,1
+20,London,1737,84.2,46.2,United Kingdom,Europe,Europe,51.5072,-0.1275,11262000.0,3,2,0
+21,Los Angeles,2068,79.8,65.2,United States,Americas,North America,34.1141,-118.4068,11984083.0,4,1,-1
+22,Luxembourg,1768,71.1,71.1,Luxembourg,Europe,Europe,49.6106,6.1328,137696.0,3,2,0
+23,Madrid,1710,93.8,50.0,Spain,Europe,Europe,40.4169,-3.7033,6211000.0,3,2,0
+24,Manila,2268,40.0,4.0,Philippines,Asia,Asia,14.5958,120.9772,13484482.0,1,7,1
+25,Mexico City,1944,49.8,5.7,Mexico,Americas,North America,19.3538,-99.1359,23146802.0,1,6,1
+26,Milan,1773,82.0,53.3,Italy,Europe,Europe,45.4669,9.19,1354196.0,3,2,0
+27,Montreal,1827,72.7,56.3,Canada,Americas,North America,45.5089,-73.5617,3675219.0,3,2,0
+28,Nairobi,1958,45.0,5.8,Kenya,Africa,Africa,-1.2864,36.8172,4397073.0,1,6,1
+29,New York,1942,83.3,65.8,United States,Americas,North America,40.6943,-73.9249,19268388.0,4,1,0
+30,Nicosia,1825,47.9,28.3,Cyprus,Europe,Europe,35.1725,33.365,256119.0,5,5,1
+31,Oslo,1583,115.5,63.7,Norway,Europe,Europe,59.9133,10.7389,1110887.0,0,4,-1
+32,Panama City,2078,49.2,13.8,Panama,Americas,South & Central America,8.9711,-79.5347,2100189.0,1,6,1
+33,Paris,1744,81.6,45.9,France,Europe,Europe,48.8567,2.3522,11060000.0,3,2,0
+34,Rio de Janeiro,1749,46.3,10.5,Brazil,Americas,South & Central America,-22.9111,-43.2056,11616000.0,5,5,1
+35,Sao Paulo,1856,48.9,11.1,Brazil,Americas,South & Central America,-23.5504,-46.6339,23086000.0,5,5,1
+36,Seoul,1842,58.3,32.7,South Korea,Asia,Asia,37.56,126.99,23016000.0,5,5,1
+37,Singapore,2042,64.4,16.1,Singapore,Asia,Asia,1.3,103.8,5453566.0,1,6,1
+38,Stockholm,1805,111.3,39.2,Sweden,Europe,Europe,59.3275,18.0547,999239.0,0,4,-1
+39,Sydney,1668,70.8,52.1,Australia,Oceania,Australia & New Zealand,-33.8678,151.21,5450496.0,3,2,0
+40,Taipei,2145,84.3,34.5,Taiwan,Asia,Asia,25.0375,121.5625,2442991.0,2,1,-1
+41,Tel Aviv,2015,67.3,27.0,Israel,Asia,Asia,32.08,34.78,1388400.0,1,6,1
+42,Tokyo,1880,115.0,68.0,Japan,Asia,Asia,35.685,139.7514,39105000.0,0,4,-1
+43,Toronto,1888,70.2,58.2,Canada,Americas,North America,43.7417,-79.3733,5647656.0,4,1,0
+44,Vienna,1780,78.0,51.3,Austria,Europe,Europe,48.2083,16.3725,2223236.0,3,2,0
+45,Zurich,1868,100.0,100.0,Switzerland,Europe,Europe,47.3744,8.5411,452421.0,0,3,-1
