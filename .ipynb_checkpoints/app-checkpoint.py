@@ -105,6 +105,7 @@ with tab_results:
     
     for c in sorted(df['Active_cluster'].unique()):
         cities = (df[df['Active_cluster'] == c].sort_values(by='Salary', ascending=False)['City'].values)
+        col_name = f'Cluster {c}'
         clusters_data[col_name] = pd.Series(cities)
 
     st.dataframe(pd.DataFrame(clusters_data).fillna(''), width='stretch', use_container_width=True)
