@@ -103,7 +103,7 @@ with tab_results:
         cities = (df[df['Active_cluster'] == c].sort_values(by='Salary', ascending=False)['City'].values)
         clusters_data[col_name] = pd.Series(cities)
 
-    st.dataframe(pd.DataFrame(clusters_data).fillna(''), width='stretch')use_container_width=True)
+    st.dataframe(pd.DataFrame(clusters_data).fillna(''), width='stretch', use_container_width=True)
 
 with tab_conclusions:
     st.subheader('Итоговые выводы по сравнению алгоритмов')
