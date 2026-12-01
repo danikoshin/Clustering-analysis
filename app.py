@@ -81,7 +81,7 @@ with tab_eda:
         graph.figure.set_size_inches(16, 10)
         graph.figure.suptitle('Распределение признаков в зависимости от региона')
         
-        st.pyplot(graph.figure)
+        st.pyplot(graph.figure, use_container_width=True)
         plt.close(graph.figure)
 
         
