@@ -77,12 +77,24 @@ with tab_eda:
     _, col_center, _ = st.columns([1, 4, 1])
     
     with col_center:
-        graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True, height=2.8,  aspect=2)
-        graph.figure.set_size_inches(16, 10)
-        graph.figure.suptitle('Распределение признаков в зависимости от региона')
+        g = sns.pairplot(
+            df[['Work', 'Price', 'Salary', 'subregion']],
+            hue='subregion',
+            corner=True,
+            height=3.2,      
+            aspect=1.4,      
+        )
+
+        g.figure.set_size_inches(14, 11)
+        g.figure.suptitle(
+            'Распределение признаков в зависимости от региона',
+            fontsize=15, y=1.02,
+        )
         
-        st.pyplot(graph.figure, use_container_width=True)
-        plt.close(graph.figure)
+        sns.move_legend(g, 'upper right', bbox_to_anchor=(0.68, 0.88))
+    
+        st.pyplot(g.figure, use_container_width=True)
+        plt.close(g.figure)
 
         
 with tab_map:
