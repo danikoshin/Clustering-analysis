@@ -81,13 +81,7 @@ with tab_eda:
         st.subheader('Распределение признаков в зависимости от региона')
     
         height, aspect = 2.6, 1.3
-        g = sns.pairplot(
-            df[['Work', 'Price', 'Salary', 'subregion']],
-            hue='subregion',
-            corner=True,
-            height=height,
-            aspect=aspect,
-        )
+        g = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True, height=height, aspect=aspect)
 
         g.figure.set_size_inches(3 * height * aspect + 0.9, 3 * height + 0.9)
 
