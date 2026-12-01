@@ -54,8 +54,6 @@ metrics_cur.loc[res['algorithm']] = pd.Series(res).drop('algorithm')
 ari_cur = ari_calc(df_cur)
 
 
-tab1, tab2, tab3, tab4 = st.tabs(['Карта мира', 'Сравнение метрик', 'Профили и таблица', 'Выводы'])
-
 tab_eda, tab_map, tab_3d, tab_metrics, tab_results, tab_conclusions = st.tabs(['EDA', 'Кластеризация на карте мира',
                                                                                 '3D-визуализация', 'Сравнение метрик',
                                                                                 'Результаты кластеризации', 'Выводы'])
@@ -65,19 +63,25 @@ with tab_eda:
     c2.metric('Числол признаков кластеризации', 3)
     c3.metric('Регионы', df['subregion'].nunique())
 
-    col1, col2 = st.columns([3, 2])
-    with col1:
-        graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True)
+    _, col_center, _ = st.columns([1, 4, 1])
+    with col_center:
+        graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True, height=2.8)
         st.pyplot(graph.figure)
         plt.close(graph.figure)
+        
+    st.markdown('---')
 
-    with col2:
+    col1, col2 = st.columns(2)
+    
+    with col1:
         fig_corr, ax = plt.subplots(figsize=(5, 4))
         sns.heatmap(df[['Work', 'Price', 'Salary']].corr(), annot=True, cmap='Blues', ax=ax)
         ax.set_title('Корреляция признаков')
         st.pyplot(fig_corr)
         plt.close(fig_corr)
 
+    with col2:
+        st.subheader('Описательные статистики')
         st.dataframe(df[['Work', 'Price', 'Salary']].describe().round(1), width='stretch')
         
 with tab_map:
