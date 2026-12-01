@@ -58,19 +58,7 @@ tab_eda, tab_map, tab_3d, tab_metrics, tab_results, tab_conclusions = st.tabs(['
                                                                                 '3D-визуализация', 'Сравнение метрик',
                                                                                 'Результаты кластеризации', 'Выводы'])
 with tab_eda:
-    c1, c2, c3 = st.columns(3)
-    c1.metric('Число наблюдений', len(df))
-    c2.metric('Числол признаков кластеризации', 3)
-    c3.metric('Регионы', df['subregion'].nunique())
-
-    _, col_center, _ = st.columns([1, 4, 1])
-    with col_center:
-        graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True, height=2.8)
-        st.pyplot(graph.figure)
-        plt.close(graph.figure)
         
-    st.markdown('---')
-
     col1, col2 = st.columns(2)
     
     with col1:
@@ -83,6 +71,17 @@ with tab_eda:
     with col2:
         st.subheader('Описательные статистики')
         st.dataframe(df[['Work', 'Price', 'Salary']].describe().round(1), width='stretch')
+    
+    st.markdown('---')
+
+    _, col_center, _ = st.columns([1, 4, 1])
+    
+    with col_center:
+        graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True, height=2.8)
+        st.pyplot(graph.figure)
+        plt.title('Распределение признаков в зависимости от региона')
+        plt.close(graph.figure)
+
         
 with tab_map:
     st.plotly_chart(vis_map(df, 'Active_cluster', f'Карта кластеров ({algorithm})'), use_container_width=True)
