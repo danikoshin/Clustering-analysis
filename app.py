@@ -83,7 +83,7 @@ with tab_eda:
 with tab_map:
     st.plotly_chart(vis_map(df, 'Active_cluster', f'Карта кластеров ({algorithm})'), use_container_width=True)
 
-with tab3d:
+with tab_3d:
     st.plotly_chart(vis_3d(df, 'Active_cluster', f'3D-пространство ({algorithm})'), use_container_width=True)
 
 with tab_metrics:
