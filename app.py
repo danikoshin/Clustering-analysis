@@ -74,24 +74,27 @@ with tab_eda:
     
     st.markdown('---')
 
-    _, col_center, _ = st.columns([1, 4, 1])
+
+    _, col_center, _ = st.columns([0.5, 9, 0.5])
     
     with col_center:
+        st.subheader('Распределение признаков в зависимости от региона')
+    
+        height, aspect = 2.6, 1.3
         g = sns.pairplot(
             df[['Work', 'Price', 'Salary', 'subregion']],
             hue='subregion',
             corner=True,
-            height=3.2,      
-            aspect=1.4,      
+            height=height,
+            aspect=aspect,
         )
 
-        g.figure.set_size_inches(14, 11)
-        g.figure.suptitle(
-            'Распределение признаков в зависимости от региона',
-            fontsize=15, y=1.02,
-        )
-        
-        sns.move_legend(g, 'upper right', bbox_to_anchor=(0.68, 0.88))
+        g.figure.set_size_inches(3 * height * aspect + 0.9, 3 * height + 0.9)
+
+        sns.move_legend(g, 'upper right', bbox_to_anchor=(0.98, 0.95))
+
+        g.figure.subplots_adjust(left=0.07, right=0.99, top=0.97, bottom=0.08)
+        g.figure.set_dpi(150) 
     
         st.pyplot(g.figure, use_container_width=True)
         plt.close(g.figure)
