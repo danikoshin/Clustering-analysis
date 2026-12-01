@@ -90,7 +90,17 @@ def dbscan(X, eps=0.75, min_samples=5):
     
     return results, labels 
     
-    
+def clusters_table(df, cluster_col):
+    clusters_data = {}
+    unique_clusters = sorted(df[cluster_col].unique())
+
+    for c in unique_clusters:
+        cities = df[df[cluster_col] == c].sort_values(by='Salary', ascending=False)['City'].values
+        clusters_data[col_name] = pd.Series(cities)
+
+    return pd.DataFrame(clusters_data).fillna('')
+
+
 def ari_calc(df):
     models_dict = {'Hierarchical': df['Cluster_hierarchical'],
                'K-Means++': df['Cluster_kmeans'],

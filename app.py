@@ -19,7 +19,7 @@ def preprocess():
     res_dbscan, lbl_dbscan = dbscan(X, eps=0.75, min_samples=5)
 
     df['Hierarchical'] = lbl_hier
-    df['K-Means++'] = lbl_kmeans
+    df['K-Means'] = lbl_kmeans
     df['DBSCAN'] = lbl_dbscan
 
     metrics_df = pd.DataFrame([res_hier, res_kmeans, res_dbscan]).set_index('algorithm')
@@ -31,12 +31,12 @@ def preprocess():
 
 df, X, metrics_df, ari_matrix = preprocess()
 
-algorithm = st.sidebar.radio('Алгоритм', ['Hierarchical', 'K-Means++', 'DBSCAN'])
+algorithm = st.sidebar.radio('Алгоритм', ['Hierarchical', 'K-Means', 'DBSCAN'])
 
 if algorithm == 'Hierarchical':
     k = st.sidebar.slider('Число кластеров (K)', 2, 10, 6)
     res, labels = hierarchical(X, n_clusters=k)
-elif algorithm == 'K-Means++':
+elif algorithm == 'K-Means':
     k = st.sidebar.slider('Число кластеров (K)', 2, 10, 7)
     res, labels = kmeans(X, n_clusters=k)
 else:
@@ -46,23 +46,66 @@ else:
 
 df['Active_cluster'] = labels
 
+df_cur = df.copy()
+metrics_cur = metrics_df.copy()
 
-tab1, tab2, tab3, tab4 = st.tabs(['Карта мира и 3D-визуализация', 'Сравнение метрик', 'Профили и таблица', 'Выводы'])
+df_cur[algorithm] = labels
+metrics_cur.loc[res['algorithm']] = pd.Series(res).drop('algorithm')
+ari_cur = ari_calc(df_cur)
 
-with tab1:
+
+tab1, tab2, tab3, tab4 = st.tabs(['Карта мира', 'Сравнение метрик', 'Профили и таблица', 'Выводы'])
+
+tab_eda, tab_map, tab_3d, tab_metrics, tab_results, tab_conclusions = st.tabs(['EDA', 'Кластеризация на карте мира',
+                                                                                '3D-визуализация', 'Сравнение метрик',
+                                                                                'Результаты кластеризации', 'Выводы'])
+with tab_eda:
+    c1, c2, c3 = st.columns(3)
+    c1.metric('Число наблюдений', len(df))
+    c2.metric('Числол признаков кластеризации', 3)
+    c3.metric('Регионы', df['subregion'].nunique())
+
+    col1, col2 = st.columns([3, 2])
+    with col1:
+        graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True)
+        st.pyplot(graph.figure)
+        plt.close(graph.figure)
+
+    with col2:
+        fig_corr, ax = plt.subplots(figsize=(5, 4))
+        sns.heatmap(df[['Work', 'Price', 'Salary']].corr(), annot=True, cmap='Blues', ax=ax)
+        ax.set_title('Корреляция признаков')
+        st.pyplot(fig_corr)
+        plt.close(fig_corr)
+
+        st.dataframe(df[['Work', 'Price', 'Salary']].describe().round(1), width='stretch')
+        
+with tab_map:
     st.plotly_chart(vis_map(df, 'Active_cluster', f'Карта кластеров ({algorithm})'), use_container_width=True)
+
+with tab3d:
     st.plotly_chart(vis_3d(df, 'Active_cluster', f'3D-пространство ({algorithm})'), use_container_width=True)
 
-with tab2:
-    st.dataframe(metrics_df, use_container_width=True)
-    st.pyplot(vis_metrics(metrics_df))
-    st.pyplot(ari_heatmap(ari_matrix))
+with tab_metrics:
+    st.dataframe(metrics_cur, use_container_width=True)
+    col1, col2 = st.columns([2, 1])
+    with col1:
+        st.pyplot(vis_metrics(metrics_cur))
+    with col2:
+        st.pyplot(ari_heatmap(ari_cur), width='content')
 
-with tab3:
+with tab_results:
     st.pyplot(vis_boxplots(df, 'Active_cluster'))
-    st.dataframe(df[['City', 'country', 'subregion', 'Work', 'Price', 'Salary', 'Active_cluster']].sort_values('Active_cluster'), use_container_width=True)
+    
+    clusters_data = {}
+    
+    for c in sorted(df['Active_cluster'].unique()):
+        cities = (df[df['Active_cluster'] == c].sort_values(by='Salary', ascending=False)['City'].values)
+        clusters_data[col_name] = pd.Series(cities)
 
-with tab4:
+    st.dataframe(pd.DataFrame(clusters_data).fillna(''), width='stretch')use_container_width=True)
+
+with tab_conclusions:
     st.subheader('Итоговые выводы по сравнению алгоритмов')
     
     st.markdown("""
