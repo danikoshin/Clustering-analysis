@@ -78,6 +78,7 @@ with tab_eda:
     
     with col_center:
         graph = sns.pairplot(df[['Work', 'Price', 'Salary', 'subregion']], hue='subregion', corner=True, height=2.8,  aspect=1.1)
+        graph.figure.set_size_inches(16, 10)
         graph.figure.suptitle('Распределение признаков в зависимости от региона')
         
         st.pyplot(graph.figure)
