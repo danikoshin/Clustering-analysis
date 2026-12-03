@@ -40,7 +40,7 @@ def vis_3d(df, cluster_col, title):
     order = sorted(df_plot[cluster_col].unique(), key=lambda x: int(x))
 
     fig = px.scatter_3d(data_frame=df_plot, x='Work', y='Price', z='Salary',
-                       color=cluster_col, symbol='subregion', hover_name='City',
+                       color=cluster_col, hover_name='City', hover_data=['subregion'],
                        category_orders={cluster_col: order}, color_discrete_map={'-1': 'black'},
                        opacity=0.85,
                        title=title)
