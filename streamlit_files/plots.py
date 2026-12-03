@@ -46,7 +46,7 @@ def vis_3d(df, cluster_col, title):
                        title=title)
 
     fig.update_traces(marker=dict(size=6))
-    fig.update_layout(height=650, margin=dict(l=0, r=0, t=50, b=0))
+    fig.update_layout(height=650, margin=dict(l=0, r=0, t=50, b=0), legend_title_text='Кластер')
     
     return fig
 
@@ -62,7 +62,8 @@ def vis_metrics(metrics_df):
                     palette='viridis', ax=axes[i])
         
         axes[i].set_title(title, fontsize=11)
-        axes[i].set_xlabel('')
+        axes[i].set_xlabel('Алгоритм')
+        axes[i].set_ylabel('Значение')
         axes[i].grid(axis='y', alpha=0.4)
     plt.tight_layout()
     
@@ -86,6 +87,7 @@ def vis_boxplots(df, cluster_col):
     for i, col in enumerate(['Work', 'Price', 'Salary']):
         sns.boxplot(data=df_plot, x=cluster_col, y=col, ax=axes[i])
         axes[i].set_title(col)
+        axes[i].set_xlabel('Кластер')
         axes[i].grid(axis='y', alpha=0.5)
     plt.tight_layout()
     

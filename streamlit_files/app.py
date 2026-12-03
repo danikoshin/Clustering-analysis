@@ -62,9 +62,9 @@ with tab_eda:
     col1, col2 = st.columns(2)
     
     with col1:
+        st.subheader('Корреляция признаков')
         fig_corr, ax = plt.subplots(figsize=(5, 4))
         sns.heatmap(df[['Work', 'Price', 'Salary']].corr(), annot=True, cmap='Blues', ax=ax)
-        ax.set_title('Корреляция признаков')
         st.pyplot(fig_corr)
         plt.close(fig_corr)
 
