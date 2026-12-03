@@ -102,9 +102,9 @@ def clusters_table(df, cluster_col):
 
 
 def ari_calc(df):
-    models_dict = {'Hierarchical': df['Cluster_hierarchical'],
-               'K-Means++': df['Cluster_kmeans'],
-               'DBSCAN': df['Cluster_dbscan']}
+    models_dict = {'Hierarchical': df['Hierarchical'],
+               'K-Means': df['Means'],
+               'DBSCAN': df['DBSCAN']}
 
     ari_matrix = pd.DataFrame(index=models_dict.keys(), columns=models_dict.keys(), dtype = np.float64)
     
